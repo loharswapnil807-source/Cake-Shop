@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swapnil's Sweets | Premium Cake Shop
+    </title>
+    <link rel="stylesheet" href="pro.css">
+    <style>
+        
+        :root {
+            --bg-color: #c07e3d;
+            --accent: #d4a373;
+             --text-dark: #2d2d2d;
+            --text-light: #888;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+
+        }
+
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            background: transparent;
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        header h1 span {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        header p {
+            color: var(--text-light);
+            font-size: 1.6rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #3f1905;
+        }
+
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 30px;
+        }
+
+        
+        .cake-card {
+            background: var(--card-bg);
+            border-radius: 35px;
+            padding: 25px;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cake-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(212, 163, 115, 0.15);
+        }
+
+        .img-box {
+            width: 100%;
+            height: 200px;
+            border-radius: 25px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+            border-radius: 15px;
+        }
+
+        .cake-card:hover .img-box img {
+            transform: scale(1.1);
+        }
+
+        .details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .tag {
+            font-size: 19px;
+            color:brown;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .btn-info {
+            background: #333;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .cake-card:hover .btn-info {
+            background: var(--accent);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cake-card {
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        
+        .cake-card:nth-child(1) { animation-delay: 0.1s; }
+        .cake-card:nth-child(2) { animation-delay: 0.2s; }
+        .cake-card:nth-child(3) { animation-delay: 0.3s; }
+        .cake-card:nth-child(4) { animation-delay: 0.4s; }
+        .cake-card:nth-child(5) { animation-delay: 0.5s; }
+        .cake-card:nth-child(6) { animation-delay: 0.6s; }
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-decoration: none;    
+}
+
+
+.bar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #15010194;
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px rgba(141, 156, 81, 0.735);
+  z-index: 1000;
+  transition: all 0.3s ease-in-out;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  
+}
+
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #331a1afb;
+
+  font-weight: bolder;
+  
+}
+
+.logo span {
+  color: #d80b0b; 
+  font-weight: 600;
+}
+
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  
+}
+
+.nav-links li {
+  margin-left: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #341B1A;
+  font-weight: 500;
+  font-size: 1.4em;
+  position: relative;
+  padding: 5px 0;
+    text-shadow: 0px 0px 30px rgb(156, 147, 147);
+  transition: color 0.3s ease;
+}
+
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #341B1A;
+  
+  
+  transition: width 0.3s ease-in-out;
+}
+.bar:hover
+{
+    transform:scale(1.1);
+    transform: matrix(0.2);
+    transition: transform 0.8 cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.nav-links a:hover {
+  color:whitesmoke;
+  
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+.nav-links a.active {
+  color: #367ac2;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+
+
+    </style>
+</head>
+<link rel="stylesheet" href="pro.css">
+<body>
+
+    <nav class="bar">
+
+  <div class="nav-container">
+    <a href="" class="logo">Brand<span>Name</span></a>
+    <ul class="nav-links">
+      <li><a href="project.html" class="active">Home</a></li>
+      <li><a href="sev.html">About</a></li>
+      <li><a href="cont.html">Contact</a></li>
+      <li><a href="feed-back.html">Feedback </a></li>
+    </ul>
+  </div>
+</nav>
+    
+
+
+    <header>
+        <h1>Our <span>Signature</span> Collection</h1>
+        <p>Click on any masterpiece to explore its ingredients and heritage.</p>
+    </header>
+
+    <div class="grid-container">
+        
+        
+         <div class="cake-card">
+            <div class="cake-det">
+               
+            <span class="badge">Bestseller</span>
+            <div class="img-box">
+                <a href="cake o.html">
+                <img src="sum.jpeg" alt="Strawberry">
+            </div></a>
+            <div class="details">
+                <span class="tag">Fruity & Light</span>
+                <h3>Summer Strawberry</h3>
+                <div class="bottom-row">
+                    <span class="price">$50.00</span>
+                    <a href="lin1.html">
+                    <span class="btn-info">View Info</span></a>
+                </div>
+            </div>
+            </div>
+         </div>
+
+
+
+         <div class="cake-card">
+            <div class="cake-det">
+               
+            <span class="badge">Season Topper</span>
+            <div class="img-box">
+                <a href="cake o.html">
+                <img src="Ice.webp" alt="Ice Cake">
+            </div></a>
+            <div class="details">
+                <span class="tag">Refrashig</span>
+                <h3>ICE Cake</h3>
+                <div class="bottom-row">
+                    <span class="price">$100.00</span>
+                    <a href="lin2.html">
+                    <span class="btn-info">View Info</span></a>
+                </div>
+            </div>
+            </div>
+         </div>
+
+
+
+
+
+         <div class="cake-card">
+            <div class="cake-det">
+               
+            <span class="badge">All Time Hyped</span>
+            <div class="img-box">
+                <a href="cake o.html">
+                <img src="Blackfrost.jpg" alt="Black-Frost">
+            </div></a>
+            <div class="details">
+                <span class="tag">Chocklety & Frosty</span>
+                <h3>Black-Frost Cake</h3>
+                <div class="bottom-row">
+                    <span class="price">$150.00</span>
+                    <a href="https://www.msn.com/en-in/food-and-drink/recipes/black-forest-cake-a-detailed-recipe/ar-AA1tLlgW">
+                    <span class="btn-info">View Info</span></a> 
+                </div>
+            </div>
+            </div>
+         </div>
+
+
+
+
+
+
+         <div class="cake-card">
+            <div class="cake-det">
+               
+            <span class="badge">Piece of Heaven</span>
+            <div class="img-box">
+                <a href="cake o.html">
+                <img src="Rose.jpg" alt="Rose Paradise">
+            </div></a>
+            <div class="details">
+                <span class="tag">Brought from Heaven</span>
+                <h3>Rose Paradise</h3>
+                <div class="bottom-row">
+                    <span class="price">$200.00</span>
+                    <a href="https://www.rosencakes.com/product/cakes/rose-paradise-chocolate-cake">
+                    <span class="btn-info">View Info</span></a>
+                </div>
+            </div>
+            </div>
+         </div>
+
+
+
+
+
+
+
+         <div class="cake-card">
+            <div class="cake-det">
+               
+            <span class="badge">Class</span>
+            <div class="img-box">
+                <a href="cake o.html">
+                <img src="class.webp" alt="Classic Red Valvet">
+            </div></a>
+            <div class="details">
+                <span class="tag">Elegent</span>
+                <h3>Classic Red Valvet</h3>
+                <div class="bottom-row">
+                    <span class="price">$250.00</span>
+                    <a href="https://everythingjustbaked.com/red-velvet-cake-recipe/">
+                    <span class="btn-info">View Info</span></a>
+                </div>
+            </div>
+            </div>
+         </div>
+
+
+
+
+
+
+
+         <div class="cake-card">
+            <div class="cake-det">
+               
+            <span class="badge">Piece of art</span>
+            <div class="img-box">
+                <a href="cake o.html">
+                <img src="white.avif" alt="Strawberry">
+            </div></a>
+            <div class="details">
+                <span class="tag">Fruity & Light</span>
+                <h3>White Frost Cake</h3>
+                <div class="bottom-row">
+                    <span class="price">$300.00</span>
+                    <a href="https://everythingjustbaked.com/red-velvet-cake-recipe/">
+                    <span class="btn-info">View Info</span></a>
+                </div>
+            </div>
+            </div>
+         </div>
+
+
+         <div class="cake-card">
+            <div class="cake-det">
+               
+            <span class="badge"> The art</span>
+            <div class="img-box">
+                <a href="cake o.html">
+                <img src="bl-cu.webp" alt="Black-Current">
+            </div></a>
+            <div class="details">
+                <span class="tag"> For Dait</span>
+                <h3>Black-Current</h3>
+                <div class="bottom-row">
+                    <span class="price">$300.00</span>
+                    <a href="https://everythingjustbaked.com/red-velvet-cake-recipe/">
+                    <span class="btn-info">View Info</span></a>
+                </div>
+            </div>
+            </div>
+         </div>
+
+
+         <div class="cake-card">
+            <div class="cake-det">
+               
+            <span class="badge">For the Blue's</span>
+            <div class="img-box">
+                <a href="cake o.html">
+                <img src="blue.webp" alt="Strawberry">
+            </div></a>
+            <div class="details">
+                <span class="tag">Tangy</span>
+                <h3>Blue-Berry</h3>
+                <div class="bottom-row">
+                    <span class="price">$400.00</span>
+                    <a href="https://everythingjustbaked.com/red-velvet-cake-recipe/">
+                    <span class="btn-info">View Info</span></a>
+                </div>
+            </div>
+            </div>
+         </div>
+
+
+         <div class="cake-card">
+            <div class="cake-det">
+               
+            <span class="badge">Chef's Creativity</span>
+            <div class="img-box">
+                <a href="cake o.html">
+                <img src="Mix.jpg" alt="Strawberry">
+            </div></a>
+            <div class="details">
+                <span class="tag">Fruity</span>
+                <h3>Mix Fruit</h3>
+                <div class="bottom-row">
+                    <span class="price">$250.00</span>
+                    <a href="https://everythingjustbaked.com/red-velvet-cake-recipe/">
+                    <span class="btn-info">View Info</span></a>
+                </div>
+            </div>
+            </div>
+         </div>
+
+
+         <div class="cake-card">
+            <div class="cake-det">
+               
+            <span class="badge">Symbol of Silance</span>
+            <div class="img-box">
+                <a href="cake o.html">
+                <img src="veni.webp" alt="Strawberry">
+            </div></a>
+            <div class="details">
+                <span class="tag">Creamy</span>
+                <h3>White Frost Cake</h3>
+                <div class="bottom-row">
+                    <span class="price">$500.00</span>
+                    <a href="https://everythingjustbaked.com/red-velvet-cake-recipe/">
+                    <span class="btn-info">View Info</span></a>
+                </div>
+            </div>
+            </div>
+         </div>
+
+
+
+
+
+
+         
+
+        
+         
+    </div>
+
+</body>
+</html>
