@@ -74,6 +74,10 @@ pro.css          Main stylesheet
 docs/readme/     README screenshots and real capture GIF
 ```
 
+## License
+
+Released under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
+
 ---
 
 Built by [Swapnil Lohar](https://github.com/loharswapnil807-source) · [More projects](https://github.com/loharswapnil807-source?tab=repositories)
